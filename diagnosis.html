@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写真で無料診断｜Re:touch（リタッチ）</title>
+<meta name="description" content="写真とサイズを入力すると、タトゥーのお直し料金の目安がその場で表示されます。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#F5F1EA}
+a{color:#A8402A}a:hover{color:#7E2F1F}
+h1,h2,h3{font-family:'Zen Kaku Gothic New',Arial,sans-serif;margin:0}
+p{margin:0}
+input,select,button{font-family:inherit;font-size:16px}
+</style>
+</head>
+<body>
+<div style="font-family:'Noto Sans JP',Arial,sans-serif;color:#16181D;background:#F5F1EA;line-height:1.7;font-size:16px;min-height:100vh">
+
+<header style="border-bottom:1px solid #E3DBCC">
+<div style="max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="index.html" style="font-family:'Zen Kaku Gothic New',Arial,sans-serif;font-weight:900;font-size:24px;color:#16181D;text-decoration:none">Re<span style="color:#A8402A">:</span>touch</a>
+<a href="index.html" style="font-size:14px;color:#16181D">トップへ戻る</a>
+</div>
+</header>
+
+<div style="max-width:1200px;margin:0 auto;padding:56px 32px 88px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:13px;font-weight:700;letter-spacing:0.16em;color:#A8402A">FREE CHECK</p>
+<h1 style="font-size:clamp(28px, 3.4vw, 34px);font-weight:900">写真で無料診断</h1>
+<p style="color:#4A4740">入力するとすぐに料金の目安が表示されます。写真を確認した後、正式な見積もりをお送りします。通話や来店しての相談は必要ありません。</p>
+</div>
+
+<div id="done" hidden>
+<div style="background:#FFFCF6;border:2px solid #A8402A;border-radius:16px;padding:48px;display:flex;flex-direction:column;gap:16px">
+<h2 style="font-size:28px">送信しました。ありがとうございます。</h2>
+<p style="color:#4A4740">写真を確認し、［◯］営業日以内に正式な見積もりをご連絡します。目安の金額：<b><span data-out="price">—</span></b></p>
+<button type="button" id="resetBtn" style="align-self:flex-start;background:none;border:1px solid #16181D;border-radius:999px;padding:12px 24px;cursor:pointer">もう一件診断する</button>
+</div>
+</div>
+
+<div id="form">
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
+
+<div style="background:#FFFCF6;border:1px solid #E3DBCC;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<h2 style="font-size:20px">1. タトゥーの写真</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<img src="images/case1_before.jpg" alt="撮影例。明るい場所で真上から撮ったツバメのタトゥー" style="width:200px;aspect-ratio:851 / 499;object-fit:cover;border-radius:8px">
+<p style="font-size:14px;color:#4A4740;flex:1 1 240px">撮影例：明るい場所で、タトゥー全体が入るように真上から。気になる部分のアップもあると正確です（最大5枚）。</p>
+</div>
+<label for="photo" style="border:2px dashed #CFC5B3;border-radius:12px;padding:28px;text-align:center;cursor:pointer;color:#4A4740">写真を選ぶ<br><span style="font-size:14px;color:#A8402A;font-weight:700"><span data-out="files">タップして選択</span></span></label>
+<input id="photo" type="file" accept="image/*" multiple  style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
+</div>
+
+<div style="background:#FFFCF6;border:1px solid #E3DBCC;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<h2 style="font-size:20px">2. サイズ（だいたいで大丈夫です）</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:4px"><label for="hcm" style="font-size:14px">縦（cm）</label><input id="hcm" type="number" min="1"  style="width:120px;padding:12px;border:1px solid #CFC5B3;border-radius:8px;background:#FFFFFF"></div>
+<div style="display:flex;flex-direction:column;gap:4px"><label for="wcm" style="font-size:14px">横（cm）</label><input id="wcm" type="number" min="1"  style="width:120px;padding:12px;border:1px solid #CFC5B3;border-radius:8px;background:#FFFFFF"></div>
+<p style="font-size:14px;color:#4A4740;padding-bottom:12px"><span data-out="size"></span></p>
+</div>
+<p style="font-size:13px;color:#4A4740">目安：名刺 約9×5.5cm／はがき 約15×10cm</p>
+</div>
+
+<div style="background:#FFFCF6;border:1px solid #E3DBCC;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<h2 style="font-size:20px">3. いまの状態</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+
+<button type="button" data-cond="line" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">線がかすれている・ぼやけている</button>
+
+<button type="button" data-cond="color" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">色・黒が薄れている</button>
+
+<button type="button" data-cond="blur" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">線が滲んで広がっている</button>
+
+</div>
+</div>
+
+<div style="background:#FFFCF6;border:1px solid #E3DBCC;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<h2 style="font-size:20px">4. 直したいこと（複数選択可）</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+
+<button type="button" data-want="line" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">線の引き直し</button>
+
+<button type="button" data-want="gap" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">途切れた線をつなぐ</button>
+
+<button type="button" data-want="color" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">色の入れ直し</button>
+
+<button type="button" data-want="fill" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">薄い部分の補色</button>
+
+<button type="button" data-want="addcolor" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">色が入っていない部分に色を足す</button>
+
+<button type="button" data-want="finish" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">未完成の作品の仕上げ</button>
+
+<button type="button" data-want="change" aria-pressed="false" style="padding:12px 20px;border-radius:999px;cursor:pointer;font-size:15px;background:#FFFFFF;color:#16181D;border:1px solid #CFC5B3">新しい絵を入れたい・デザインを変えたい</button>
+
+</div>
+</div>
+
+<div style="background:#FFFCF6;border:1px solid #E3DBCC;border-radius:16px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px"><label for="part" style="font-size:14px;font-weight:700">5. 部位</label>
+<select id="part"  style="padding:12px;border:1px solid #CFC5B3;border-radius:8px;background:#FFFFFF">
+<option value="">選んでください</option><option value="arm">腕</option><option value="leg">脚</option><option value="back">背中</option><option value="front">胸・お腹</option><option value="neck">首</option><option value="hand">手のひら・指</option><option value="foot">足の側面・足裏</option><option value="other">その他</option>
+</select></div>
+<div style="display:flex;flex-direction:column;gap:4px"><label for="years" style="font-size:14px;font-weight:700">6. 入れた時期</label>
+<select id="years" style="padding:12px;border:1px solid #CFC5B3;border-radius:8px;background:#FFFFFF">
+<option>選んでください</option><option>1年未満</option><option>1〜3年前</option><option>3〜5年前</option><option>5〜10年前</option><option>10年以上前</option>
+</select></div>
+<div style="display:flex;flex-direction:column;gap:4px"><label for="reason" style="font-size:14px;font-weight:700">7. 元のスタジオに頼めない理由（任意）</label>
+<select id="reason" style="padding:12px;border:1px solid #CFC5B3;border-radius:8px;background:#FFFFFF">
+<option>選んでください</option><option>彫師と連絡がつかない</option><option>閉店・移転した</option><option>無料期間が過ぎた</option><option>戻りづらい</option><option>その他</option>
+</select></div>
+</div>
+
+<div style="background:#FFFCF6;border:1px solid #E3DBCC;border-radius:16px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px"><label for="nm" style="font-size:14px;font-weight:700">お名前</label><input id="nm" type="text" style="padding:12px;border:1px solid #CFC5B3;border-radius:8px;background:#FFFFFF"></div>
+<div style="display:flex;flex-direction:column;gap:4px"><label for="ml" style="font-size:14px;font-weight:700">メールアドレス</label><input id="ml" type="email" style="padding:12px;border:1px solid #CFC5B3;border-radius:8px;background:#FFFFFF"></div>
+</div>
+
+</div>
+
+<div style="flex:1 1 340px;position:sticky;top:24px;background:#16181D;color:#F5F1EA;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:13px;font-weight:700;letter-spacing:0.16em;color:#E8876B">料金の目安（税込）</p>
+<p style="font-family:'Zen Kaku Gothic New',Arial,sans-serif;font-size:40px;font-weight:900;line-height:1.3"><span data-out="price">—</span></p>
+<p style="font-size:14px;color:#C9C3B8"><span data-out="detail">サイズと状態を入力すると、ここに目安が表示されます。</span></p>
+<div data-out="notes" style="display:flex;flex-direction:column;gap:12px"></div>
+<p style="font-size:13px;color:#C9C3B8">仕上げリタッチ1回込み。写真の確認後に正式な金額をお送りします。</p>
+<button type="button" id="submitBtn" style="background:#A8402A;color:#FBF7F0;border:none;border-radius:999px;padding:16px 24px;font-weight:700;cursor:pointer">写真を送って見積もりを確定する</button>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+<script>
+var st={h:'',w:'',cond:'',wants:[],part:''};
+function $(s){return document.querySelector(s);}
+function out(k){return document.querySelectorAll('[data-out="'+k+'"]');}
+function setText(k,t){out(k).forEach(function(e){e.textContent=t;});}
+function pill(b,on){b.setAttribute('aria-pressed',on?'true':'false');b.style.background=on?'#16181D':'#FFFFFF';b.style.color=on?'#F5F1EA':'#16181D';b.style.borderColor=on?'#16181D':'#CFC5B3';}
+function yen(n){return n.toLocaleString('ja-JP')+'円';}
+function update(){
+  var h=parseFloat(st.h),w=parseFloat(st.w),area=(h>0&&w>0)?h*w:0;
+  var size=!area?'':area<=50?'S':area<=150?'M':'L';
+  var names={S:'Sサイズ（〜名刺大）',M:'Mサイズ（〜はがき大）',L:'Lサイズ（はがきより大きい）'};
+  var table={S:{line:16500,color:22000,blur:27500},M:{line:27500,color:38500,blur:49500}};
+  var price='—',detail='サイズと状態を入力すると、ここに目安が表示されます。',notes=[];
+  var has=function(x){return st.wants.indexOf(x)>=0;};
+  if(size&&st.cond){
+    if(size==='L'){price=st.cond==='blur'?'要診断':'16,500円／時間';detail=names.L+'。大きな作品は時間制です。写真から想定時間をお伝えします。';}
+    else{var p=table[size][st.cond];var open=st.cond==='blur'||has('finish')||has('addcolor');price=yen(p)+(open?'〜':'');detail=names[size]+'・想定時間 約'+(Math.round(p/16500*2)/2)+'時間';}
+  }
+  if(has('addcolor'))notes.push('色の追加は、元の絵の中で色が入っていない部分が対象です。金額は写真確認後に確定します。');
+  if(has('finish'))notes.push('未完成作品の仕上げは、元のデザインの範囲で行います。金額は写真確認後に確定します。');
+  if(has('change'))notes.push('新しい絵を彫ること（デザインの変更・カバーアップ・モチーフの追加）は当店では行っていません。ご希望の場合は提携スタジオをご案内します。');
+  if(st.part==='hand'||st.part==='foot')notes.push('この部位は色が抜けやすいため、仕上げリタッチの保証対象外です。');
+  if(st.cond==='blur')notes.push('滲みの程度によっては、リタッチより除去が向いている場合があります。その際は提携クリニックをご案内します。');
+  setText('price',price);setText('price2',price);setText('detail',detail);setText('size',size?'→ '+names[size]:'');
+  var box=out('notes')[0];box.innerHTML='';
+  notes.forEach(function(t){var p=document.createElement('p');p.textContent=t;p.style.cssText='font-size:14px;background:#22252C;border-radius:8px;padding:12px 16px;color:#F5F1EA;margin:0';box.appendChild(p);});
+}
+$('#hcm').addEventListener('input',function(e){st.h=e.target.value;update();});
+$('#wcm').addEventListener('input',function(e){st.w=e.target.value;update();});
+$('#part').addEventListener('change',function(e){st.part=e.target.value;update();});
+$('#photo').addEventListener('change',function(e){var n=Math.min(e.target.files.length,5);setText('files',n?n+'枚 選択済み':'タップして選択');});
+document.querySelectorAll('[data-cond]').forEach(function(b){b.addEventListener('click',function(){st.cond=b.getAttribute('data-cond');document.querySelectorAll('[data-cond]').forEach(function(x){pill(x,x===b);});update();});});
+document.querySelectorAll('[data-want]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-want');var i=st.wants.indexOf(id);if(i>=0)st.wants.splice(i,1);else st.wants.push(id);pill(b,i<0);update();});});
+// TODO: 本番では、ここでフォームの内容を送信先（Formspree や Googleフォームなど）に送る処理を入れる
+$('#submitBtn').addEventListener('click',function(){$('#form').hidden=true;$('#done').hidden=false;window.scrollTo(0,0);});
+$('#resetBtn').addEventListener('click',function(){location.reload();});
+</script>
+</body>
+</html>
